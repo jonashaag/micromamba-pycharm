@@ -18,6 +18,7 @@ PASSTHROUGH_PREFIXES = [
     ["run"],
     ["create"],
     ["install"],
+    ["--version"]
 ]
 
 
@@ -77,6 +78,9 @@ def main(args):
                 if line.startswith(" ") and not line.startswith("  Name")
             )
             print("\n".join(lines))
+    elif args[0] == "--version":
+        out = "conda 24.7.1"
+        print(out)
     elif any(args[: len(prefix)] == prefix for prefix in PASSTHROUGH_PREFIXES):
         os.execlp(
             "micromamba",
